@@ -74,7 +74,7 @@ function PrintPageContent() {
           <p className="text-sm font-medium text-gray-500">
             Total Labels: <span className="text-gray-900 font-bold">{quantity}</span>
           </p>
-          <button 
+          <button
             onClick={handlePrint}
             className="flex items-center gap-2 rounded-xl bg-savf-primary px-6 py-3 text-sm font-bold text-white shadow-xl hover:bg-savf-primary-dark transition-all"
           >
@@ -86,8 +86,8 @@ function PrintPageContent() {
       {/* Label Grid */}
       <div className="max-w-4xl mx-auto flex flex-wrap gap-4 justify-center print:block print:max-w-none">
         {labels.map((_, idx) => (
-          <div 
-            key={idx} 
+          <div
+            key={idx}
             className="label-container bg-white shadow-sm border border-gray-100 flex flex-col items-center justify-between overflow-hidden"
             style={{ width: '50mm', height: '25mm', padding: '1mm' }}
           >
@@ -99,21 +99,21 @@ function PrintPageContent() {
                 Weight: {product.weight} • MRP: ₹{product.price}
               </p>
             </div>
-            
+
             <div className="flex-1 flex items-center justify-center w-full">
-               <BarcodeDisplay 
-                  value={product.ean_code} 
-                  height={35} 
-                  width={1.2} 
-                  fontSize={8} 
-                  displayValue={true}
-                  className="border-none shadow-none p-0 scale-75"
-               />
+              <BarcodeDisplay
+                value={product.ean_code}
+                height={35}
+                width={1.2}
+                fontSize={8}
+                displayValue={true}
+                className="border-none shadow-none p-0 scale-75"
+              />
             </div>
 
             <div className="w-full flex justify-between px-2 text-[5px] font-bold text-black border-t border-gray-100 pt-0.5">
-               <span>BATCH: {product.batches?.[0]?.batch_number || "PENDING"}</span>
-               <span>MFG: {product.batches?.[0]?.mfg_date || "---"}</span>
+              <span>BATCH: {product.batches?.[0]?.batch_number || "PENDING"}</span>
+              <span>MFG: {product.batches?.[0]?.mfg_date || "---"}</span>
             </div>
           </div>
         ))}
